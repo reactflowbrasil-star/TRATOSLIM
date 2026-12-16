@@ -45,12 +45,32 @@ jobs:
             bye
           "
 
-      - name: Smoke test
+      # O WAF da hospedagem bloqueia IPs fora de BR/PY; o runner do GitHub
+      # recebe 403/connection close. A verificacao é feita via FTPS.
+      - name: Verify deployment via FTPS
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          for i in 1 2 3 4 5; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://agenciaafrica.com.br/tratoslim/)
-            echo "attempt $i: $code"
-            [ "$code" = "200" ] && exit 0
-            sleep 5
-          done
-          exit 1
+          python3 - <<'PY'
+          import os, ssl
+          from ftplib import FTP_TLS
+
+          ftp = FTP_TLS(os.environ["FTP_HOST"], context=ssl.create_default_context(), timeout=30)
+          ftp.login(os.environ["FTP_USER"], os.environ["FTP_PASSWORD"])
+          ftp.prot_p()
+          base = "/domains/agenciaafrica.com.br/public_html/tratoslim"
+          files = [
+              ("index.html", f"{base}/index.html"),
+              ("assets/css/styles.css", f"{base}/assets/css/styles.css"),
+              ("assets/img/hero.jpg", f"{base}/assets/img/hero.jpg"),
+          ]
+          for local, remote in files:
+              remote_size = ftp.size(remote)
+              local_size = os.path.getsize(local)
+              print(f"{remote}: {remote_size} bytes (local {local_size})")
+              assert remote_size == local_size, f"tamanho divergente: {remote}"
+          ftp.quit()
+          print("Deploy verificado via FTPS.")
+          PY
