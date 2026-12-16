@@ -114,6 +114,54 @@ main,footer,header{position:relative;z-index:2}
 .btn--lg{padding:1.1rem 1.8rem;font-size:.9rem}
 .btn--sm{padding:.7rem 1.15rem;font-size:.78rem}
 .btn--full{width:100%}
+
+/* Booking CTA */
+.booking-cta{
+  position:relative;display:flex;align-items:center;gap:.95rem;
+  width:100%;max-width:520px;margin-top:1.7rem;padding:.8rem .9rem;
+  border-radius:18px;border:1px solid rgba(140,245,255,.7);
+  background:linear-gradient(110deg,#5ce8ff 0%,#00c8ff 45%,#00a3e0 100%);
+  color:#03151d;overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 1px rgba(0,200,255,.18),0 18px 45px rgba(0,160,220,.3),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
+}
+.booking-cta::before{
+  content:'';position:absolute;top:-40%;bottom:-40%;left:-30%;width:38%;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-180%) rotate(12deg);
+  animation:bookingSweep 3.8s ease-in-out infinite;pointer-events:none;
+}
+.booking-cta>*{position:relative;z-index:1}
+.booking-cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(0,200,255,.35),0 22px 60px rgba(0,190,255,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.booking-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.booking-cta__icon{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:#04141b;color:#5ce8ff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 22px rgba(3,20,27,.35);
+}
+.booking-cta__icon .icon{width:1.25rem;height:1.25rem}
+.booking-cta__copy{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+.booking-cta__title{
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  font-family:var(--font-display);font-style:italic;font-weight:900;text-transform:uppercase;
+  font-size:1.18rem;line-height:1;letter-spacing:-.01em;
+}
+.booking-cta__badge{
+  display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .45rem;border-radius:999px;
+  background:#04141b;color:#7ef0ff;font-family:var(--font-body);font-style:normal;
+  font-size:.5rem;font-weight:800;letter-spacing:.18em;line-height:1;
+}
+.booking-cta__dot{width:5px;height:5px;border-radius:50%;background:#5ce8ff;box-shadow:0 0 8px #5ce8ff;animation:bookingDot 1.6s ease-in-out infinite}
+.booking-cta__sub{
+  font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(3,21,29,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.booking-cta__arrow{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;margin-left:auto;
+  background:rgba(3,21,29,.12);color:#03151d;transition:transform .35s var(--ease),background .35s;
+}
+.booking-cta__arrow .icon{width:1rem;height:1rem;animation:bookingArrow 2.2s ease-in-out infinite}
+.booking-cta:hover .booking-cta__arrow{transform:translate(2px,-2px);background:rgba(3,21,29,.2)}
 .link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-2);transition:color .3s}
 .link-arrow .icon{width:.95rem;height:.95rem;transition:transform .35s}
 .link-arrow:hover{color:#fff}
@@ -318,11 +366,13 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45
 /* ===== Entrance / panel motion ===== */
 html.js .hero__eyebrow,
 html.js .hero__lead,
+html.js .booking-cta,
 html.js .hero__cta,
 html.js .hero__trust,
 html.js .hero__visual{opacity:0}
 html.js.is-loaded .hero__eyebrow{animation:fadeUp .9s .15s var(--ease-out) both}
 html.js.is-loaded .hero__lead{animation:fadeUp .9s .28s var(--ease-out) both}
+html.js.is-loaded .booking-cta{animation:bookingIn .8s .34s var(--ease-out) both}
 html.js.is-loaded .hero__cta{animation:fadeUp .9s .4s var(--ease-out) both}
 html.js.is-loaded .hero__trust{animation:fadeUp .9s .52s var(--ease-out) both}
 html.js.is-loaded .hero__visual{animation:fadeUp 1.1s .3s var(--ease-out) both}
@@ -501,6 +551,10 @@ body.menu-open .wa-float{opacity:0;pointer-events:none;transform:scale(.8)}
 /* ===== Keyframes ===== */
 @keyframes floatGlow{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-30px,30px,0) scale(1.08)}}
 @keyframes sweep{0%{transform:translateX(-140%)}55%,100%{transform:translateX(320%)}}
+@keyframes bookingSweep{0%{transform:translateX(-180%) rotate(12deg)}55%,100%{transform:translateX(420%) rotate(12deg)}}
+@keyframes bookingDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@keyframes bookingIn{from{opacity:0}to{opacity:1}}
+@keyframes bookingArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 @keyframes scrollDown{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(160px);opacity:0}}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes bubble{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:.9}100%{transform:translateY(-46px) scale(1.15);opacity:0}}
@@ -564,6 +618,13 @@ body.menu-open .wa-float{opacity:0;pointer-events:none;transform:scale(.8)}
   .hero__eyebrow-extra,.hero__eyebrow i{display:none}
   .cta__title{font-size:clamp(1.85rem,7.4vw,2.6rem)}
   .hero__lead{font-size:.95rem}
+  .booking-cta{max-width:100%;margin-top:1.3rem;padding:.7rem .75rem;gap:.6rem;border-radius:16px}
+  .booking-cta__icon{width:38px;height:38px}
+  .booking-cta__icon .icon{width:1.1rem;height:1.1rem}
+  .booking-cta__title{font-size:.95rem;gap:.4rem}
+  .booking-cta__badge{font-size:.45rem;padding:.22rem .4rem;gap:.3rem}
+  .booking-cta__sub{font-size:.56rem;letter-spacing:.04em;white-space:normal}
+  .booking-cta__arrow{width:32px;height:32px}
   .hero__cta{flex-direction:column;align-items:stretch}
   .hero__cta .btn{width:100%}
   .hero__trust{gap:.8rem 1.2rem;font-size:.7rem}
@@ -601,8 +662,13 @@ body.menu-open .wa-float{opacity:0;pointer-events:none;transform:scale(.8)}
   .hero{padding-top:calc(var(--header-h) + 18px);padding-bottom:36px}
   .hero__title{font-size:clamp(2.9rem,5.1vw,4.5rem)}
   .hero__lead{margin-top:1rem}
-  .hero__cta{margin-top:1.2rem}
-  .hero__trust{margin-top:1.2rem;padding-top:.9rem}
+  .booking-cta{max-width:480px;margin-top:.9rem;padding:.6rem .75rem;gap:.75rem}
+  .booking-cta__icon{width:40px;height:40px}
+  .booking-cta__title{font-size:1rem}
+  .booking-cta__sub{font-size:.58rem}
+  .booking-cta__arrow{width:34px;height:34px}
+  .hero__cta{margin-top:.75rem}
+  .hero__trust{margin-top:.9rem;padding-top:.75rem}
   .hero__scroll,.hero__float{display:none}
   .hero__frame{aspect-ratio:4/4.2}
 }
